@@ -1,11 +1,14 @@
 :root {
-    --bg: #f3f6f4;
-    --fg: #15262b;
-    --accent: #0b6e6e;
-    --line: #c5d2cf;
-    --ok: #bfe8cf;
-    --ko: #f0d3d3;
-    --card: #fff
+    --bg: #f3f4f8;
+    --fg: #202838;
+    --muted: #737d8e;
+    --accent: #416ca9;
+    --line: #d6dbe5;
+    --head: #e9edf5;
+    --ok: #dce8f7;
+    --ko: #f3e3e3;
+    --card: #fff;
+    --shadow: 0 2px 6px #2028380d, 0 1px 2px #2028380a
 }
 
 * {
@@ -16,21 +19,24 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 16px/1.4 "Trebuchet MS", "Segoe UI", sans-serif
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: .8rem 1rem;
-    border-bottom: 3px solid var(--accent)
+    min-height: 64px;
+    padding: .7rem max(1rem, calc((100% - 868px) / 2));
+    background: var(--card);
+    border-bottom: 1px solid var(--line)
 }
 
 h1 {
     margin: 0;
-    font-size: 1.5rem;
-    letter-spacing: -.02em
+    font-size: 1.4rem;
+    font-weight: 750;
+    letter-spacing: -.035em
 }
 
 button {
@@ -42,74 +48,99 @@ button {
 nav button,
 #b-end,
 #share {
-    background: none;
-    border: 1px solid var(--accent);
-    border-radius: 6px;
-    padding: .3rem .7rem;
-    margin-left: .4rem
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .4rem .75rem;
+    margin-left: .4rem;
+    transition: background-color .15s, border-color .15s, color .15s
+}
+
+nav button:hover,
+#b-end:hover,
+#share:hover,
+.archive-actions button:hover {
+    background: var(--head);
+    border-color: #b7c3d5
 }
 
 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid #7da4d7;
     outline-offset: 2px
 }
 
 main {
-    max-width: 860px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 1.2rem 1rem;
     text-align: center
 }
 
 #info {
     margin: .2rem 0;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 650;
     text-transform: capitalize
 }
 
 #lives {
-    margin: .2rem 0;
-    font-size: 1.3rem
+    margin: .35rem 0;
+    font-size: 1.15rem
 }
 
 #grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
     margin: 1rem 0
 }
 
 .head,
 .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 12px;
     background: var(--card);
-    padding: .3rem;
-    min-height: 106px;
-    font-size: .8rem;
-    overflow-wrap: anywhere
+    padding: .55rem;
+    min-height: clamp(110px, 20vw, 205px);
+    box-shadow: var(--shadow);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+    transition: border-color .15s, background-color .15s, transform .15s
 }
 
 .head {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    border-color: var(--accent)
+    background: var(--head);
+    color: var(--fg);
+    font-weight: 700
+}
+
+.head:hover {
+    border-color: #aebbd0;
+    background: #e2e8f2
 }
 
 .cell {
-    font-size: .85rem
+    position: relative;
+    font-size: .9rem
 }
 
-.cell {
-    position: relative
+.cell:not(:disabled):hover {
+    border-color: #9aafd0;
+    background: #f8faff;
+    transform: translateY(-1px)
 }
 
 .candidate-count {
     position: absolute;
-    right: 5px;
-    bottom: 4px;
-    min-width: 1.35rem;
-    height: 1.35rem;
+    right: 7px;
+    bottom: 7px;
+    min-width: 1.45rem;
+    height: 1.45rem;
     display: inline-grid;
     place-items: center;
     border-radius: 999px;
@@ -120,7 +151,9 @@ main {
 }
 
 .cell-plus {
-    font-size: 1.2rem
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 400
 }
 
 .criterion-icon {
@@ -128,10 +161,10 @@ main {
     place-items: center;
     width: 2rem;
     height: 2rem;
-    margin: 0 auto .25rem;
+    margin: 0 auto .35rem;
     border-radius: 50%;
-    background: #fff;
-    color: #16262b;
+    background: var(--card);
+    color: #34445c;
     border: 2px solid currentColor;
     font-size: .8rem
 }
@@ -155,15 +188,15 @@ main {
 
 .life {
     display: inline-block;
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 1.25rem;
+    height: 1.25rem;
     margin: 0 .12rem;
-    background: #d31818;
+    background: #c43d45;
     clip-path: polygon(50% 90%, 10% 52%, 10% 22%, 29% 8%, 50% 22%, 71% 8%, 90% 22%, 90% 52%)
 }
 
 .life-used {
-    background: #c4cdca
+    background: #cbd1dc
 }
 
 .sr-only {
@@ -180,6 +213,7 @@ main {
 
 .cell.ok {
     background: var(--ok);
+    border-color: #b9cbe3;
     font-weight: 700
 }
 
@@ -194,7 +228,7 @@ main {
 
 @keyframes wrong-flash {
     0%, 100% { background: var(--card) }
-    30%, 70% { background: #ef4d4d; color: #fff }
+    30%, 70% { background: #c94b55; color: #fff }
 }
 
 .cell:disabled {
@@ -202,22 +236,25 @@ main {
 }
 
 #msg {
-    min-height: 1.5rem
+    min-height: 1.5rem;
+    color: var(--muted)
 }
 
 dialog {
-    border: 0;
-    border-radius: 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
     max-width: 480px;
     width: calc(100% - 2rem);
     max-height: 80vh;
     background: var(--card);
     color: var(--fg);
-    padding: 1.2rem
+    padding: 1.2rem;
+    box-shadow: 0 16px 48px #17203330
 }
 
 dialog::backdrop {
-    background: #0008
+    background: #20283866;
+    backdrop-filter: blur(2px)
 }
 
 #x {
@@ -226,6 +263,7 @@ dialog::backdrop {
     right: .5rem;
     background: none;
     border: 0;
+    color: var(--muted);
     font-size: 1.2rem
 }
 
@@ -237,12 +275,17 @@ h2 {
 
 #q {
     width: 100%;
-    padding: .6rem;
+    padding: .65rem .75rem;
     font: inherit;
-    border: 2px solid var(--accent);
-    border-radius: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
     background: var(--bg);
     color: inherit
+}
+
+#q:focus {
+    border-color: var(--accent);
+    outline: 2px solid #416ca933
 }
 
 #res {
@@ -252,13 +295,13 @@ h2 {
 }
 
 #res li {
-    padding: .5rem;
+    padding: .6rem .5rem;
     border-bottom: 1px solid var(--line);
     cursor: pointer
 }
 
 #res li:hover {
-    background: var(--ok)
+    background: var(--head)
 }
 
 .plain {
@@ -299,24 +342,49 @@ h2 {
 }
 
 .archive-actions button {
-    background: none;
-    border: 1px solid var(--accent);
-    border-radius: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
     padding: .45rem .7rem
 }
 
 footer {
     text-align: center;
+    color: var(--muted);
     font-size: .75rem;
-    opacity: .7;
     padding: 1rem
 }
 
-@media(max-width:420px) {
+@media(max-width:560px) {
+    header {
+        min-height: 58px
+    }
+
+    h1 {
+        font-size: 1.2rem
+    }
+
+    #grid {
+        gap: 5px
+    }
 
     .head,
     .cell {
-        font-size: .7rem;
-        min-height: 72px
+        min-height: 92px;
+        padding: .3rem;
+        border-radius: 9px;
+        font-size: .72rem
+    }
+
+    .cell-plus {
+        font-size: 1.2rem
+    }
+
+    .candidate-count {
+        right: 4px;
+        bottom: 4px;
+        min-width: 1.2rem;
+        height: 1.2rem;
+        font-size: .65rem
     }
 }
