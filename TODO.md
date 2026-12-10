@@ -1,8 +1,24 @@
-- faire en sorte que cela ne soit pas possible de rester bloquer lors de la génération de grilles
-- ajouter le nombre de solutions possibles pour une case comme rerdoku
-- améliorer l'UI (retirer le mode sombre, agrandir la grille, modifier les coeurs, ajouter les icônes des transiliens à côté, case rouge le temps d'un instant dès qu'une gare incorrecte est rentrée)
-- réécrire les règles du jeu
-- check pour la gestion des archives pas juste dans le localstorage
-- check pour l'hébergement si c'est possible sur github
-- voir un sous-nom de domaine parce que vsy github c'est bien mais chiant pour les gens si jamais je publie ça
-- compléter le readme
+UI 
+- ajouter les ? concernant les critères 
+- modifier le header, le favicon, le footer
+- ajouter les images des lignes
+- écrire à nouveau les règes du jeu
+
+Technique
+
+- divers
+    - ajouter un bouton pour abandonner et voir les solutions
+
+- archives
+    - ajouter une page pour les archives
+    - gérer le stockage des archives
+
+- grilles
+    - générer une nouvelle grille chaque jour
+    - vérifier la faisabilité des grilles (pour ne pas etre bloqué)
+    - ajouter des critères : les zones de transilien (1 à 5), commence par telle lettre, les points cardinaux par rapport à Paris, desservi par x lignes de transiliens, contient x correspondances avec le rer/metro ...
+
+- déploiement 
+    - compléter le readme + commenter le code
+    - gérer le déploiement sur github
+    - regarder pour le sous-nom de domaine (gratuit)
