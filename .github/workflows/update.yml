@@ -2,7 +2,12 @@ name: Mise à jour quotidienne
 on:
   schedule: [{ cron: "5 22 * * *" }]   # ~23h/00h à Paris
   workflow_dispatch:
-permissions: { contents: write }
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -15,3 +20,18 @@ jobs:
       - run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A && (git diff --cached --quiet || git commit -m "Mise à jour des gares et des grilles figées") && git push
+  pages:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
