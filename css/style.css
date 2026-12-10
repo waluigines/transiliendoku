@@ -176,15 +176,41 @@ main {
     padding: 0 .35rem
 }
 
-.line-H { color: #8cc63f }
-.line-J { color: #b5b900 }
-.line-K { color: #9b6bb0 }
-.line-L { color: #9b9ba0 }
-.line-N { color: #00a6a6 }
-.line-P { color: #765caa }
-.line-R { color: #ca7b19 }
-.line-U { color: #b9a02a }
-.line-V { color: #6fc2a4 }
+.line-H {
+    color: #8cc63f
+}
+
+.line-J {
+    color: #b5b900
+}
+
+.line-K {
+    color: #9b6bb0
+}
+
+.line-L {
+    color: #9b9ba0
+}
+
+.line-N {
+    color: #00a6a6
+}
+
+.line-P {
+    color: #765caa
+}
+
+.line-R {
+    color: #ca7b19
+}
+
+.line-U {
+    color: #b9a02a
+}
+
+.line-V {
+    color: #6fc2a4
+}
 
 .life {
     display: inline-block;
@@ -227,8 +253,17 @@ main {
 }
 
 @keyframes wrong-flash {
-    0%, 100% { background: var(--card) }
-    30%, 70% { background: #c94b55; color: #fff }
+
+    0%,
+    100% {
+        background: var(--card)
+    }
+
+    30%,
+    70% {
+        background: #ffc6cb;
+        color: #fff
+    }
 }
 
 .cell:disabled {
@@ -351,6 +386,7 @@ h2 {
 footer {
     text-align: center;
     color: var(--muted);
+
     font-size: .75rem;
     padding: 1rem
 }
