@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transiliendoku – la grille quotidienne du réseau Transilien</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Transiliendoku</h1>
+    <nav><button id="b-rules">Règles</button><button id="b-arch">Archives</button></nav>
+  </header>
+  <main>
+    <p id="info"></p>
+    <p id="lives" aria-label="Vies restantes"></p>
+    <div id="grid"></div>
+    <p id="msg" role="status"></p>
+    <button id="b-end" hidden>Voir le résultat</button>
+  </main>
+  <footer>Projet non officiel. Données : © Île-de-France Mobilités, licence ODbL (jeu de données « Arrêts et lignes
+    associées »).</footer>
+  <dialog id="dlg"><button id="x" aria-label="Fermer">✕</button>
+    <div id="body"></div>
+  </dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
