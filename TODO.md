@@ -1,0 +1,8 @@
+- faire en sorte que cela ne soit pas possible de rester bloquer lors de la génération de grilles
+- ajouter le nombre de solutions possibles pour une case comme rerdoku
+- améliorer l'UI (retirer le mode sombre, agrandir la grille, modifier les coeurs, ajouter les icônes des transiliens à côté, case rouge le temps d'un instant dès qu'une gare incorrecte est rentrée)
+- réécrire les règles du jeu
+- check pour la gestion des archives pas juste dans le localstorage
+- check pour l'hébergement si c'est possible sur github
+- voir un sous-nom de domaine parce que vsy github c'est bien mais chiant pour les gens si jamais je publie ça
+- compléter le readme
