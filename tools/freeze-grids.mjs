@@ -6,7 +6,7 @@ import { generateGrid, allDates } from "../js/game.js";
 
 const out = { ...FROZEN };
 for (const d of allDates()) if (!out[d]) {
-  const g = generateGrid(d), pick = ({ label, help }) => ({ label, help });
+  const g = generateGrid(d), pick = ({ type, id, label, help }) => ({ type, id, label, help });
   out[d] = { rows: g.rows.map(pick), cols: g.cols.map(pick), ans: g.ans };
 }
 const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));

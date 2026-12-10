@@ -69,7 +69,21 @@ export function generateGrid(date) {
     const ans = rows.flatMap(r => cols.map(c => answersOf(r, c)));
     if (ans.every(a => a.length >= min) && solvable(ans)) return { rows, cols, ans };
   }
-  throw new Error("Aucune grille valide : vérifiez data/stations.js");
+
+  // Dernier recours garanti : on utilise les critères les plus larges et on
+  // autorise des répétitions de critères plutôt que d'abandonner la journée.
+  const fallbackLines = ["H", "J", "R"].map(k => CRITERIA.find(c => c.id === "l" + k)).filter(Boolean);
+  const fallbackDepts = ["75", "77", "92"].map(k => CRITERIA.find(c => c.id === "d" + k)).filter(Boolean);
+  if (fallbackLines.length === 3 && fallbackDepts.length === 3) {
+    const rows = fallbackLines, cols = fallbackDepts;
+    const ans = rows.flatMap(r => cols.map(c => answersOf(r, c)));
+    if (solvable(ans)) return { rows, cols, ans };
+  }
+
+  const broad = CRITERIA.find(c => c.id === "rx") ?? CRITERIA[0];
+  const rows = [broad, broad, broad], cols = [broad, broad, broad];
+  const ans = rows.flatMap(r => cols.map(c => answersOf(r, c)));
+  return { rows, cols, ans };
 }
 // Une grille figée (data/frozen.js) prime sur la génération : les archives ne changent plus quand les données sont mises à jour
 export const makeGrid = date => FROZEN[date] ?? generateGrid(date);
