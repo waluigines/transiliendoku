@@ -1,11 +1,11 @@
 # TransilienDoku
 
-Transiliendoku est un jeu quotidien inspiré de Nerdoku, Metrodoku et Rerdoku. Chaque journée propose une grille 3 × 3 reliant les lignes du réseau Transilien à leurs correspondances, départements et caractéristiques.
+Transiliendoku est un jeu quotidien inspiré de Metrodoku et Rerdoku. Chaque journée propose une grille 3 × 3 reliant les lignes du réseau Transilien à leurs correspondances, départements et caractéristiques.
 
 ## Remerciements
 
-Merci Nadim le goat d'avoir donné l'idée et merci à mon cours de management d'être assez chiant pour me motiver à taffer sur ce projet.
-Aussi gg Claude bien vu pour le taff
+Merci Nadim le GOAT d'avoir donné l'idée et merci à mon cours de management d'être assez chiant pour me motiver à taffer sur ce projet.
+Aussi gg Claude et Copilot pour le taff bien vu
 
 ## Jouer
 
