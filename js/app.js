@@ -10,7 +10,7 @@ async function route() {
   const id = ++routeId, h = location.hash.slice(1);
   const d = /^\d{4}-\d\d-\d\d$/.test(h) && h >= oldest() && h <= today() ? h : today();
   const g = await getGrid(d);
-  if (id !== routeId) return;           // une navigation plus récente a pris le relais
+  if (id !== routeId) return;
   date = d; grid = g; st = load(d);
   $("#msg").textContent = "";
   render();
@@ -30,6 +30,7 @@ function head(c) {
     ? `<img class="criterion-icon" src="public/assets/icons/${iconFile}" alt="" width="32" height="32">`
     : "";
   b.innerHTML = `${icon}<span>${esc(c.label)}</span>`;
+  b.insertAdjacentHTML("beforeend", `<span class="candidate-count">?</span>`);
   b.onclick = () => open(`<h2>${esc(c.label)}</h2><p>${esc(c.help)}</p>`); return b;
 }
 
