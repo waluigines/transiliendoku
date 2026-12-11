@@ -16,7 +16,7 @@ tchou tchou regardez le train que j'ai trouvé sur emojicombos :D
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transiliendoku – la grille quotidienne du réseau Transilien</title>
+  <title>Transiliendoku</title>
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
   <link rel="stylesheet" href="css/style.css">
@@ -25,8 +25,11 @@ tchou tchou regardez le train que j'ai trouvé sur emojicombos :D
 <body>
 
   <header>
-    <h1>Transiliendoku</h1>
-    <nav><button id="b-rules">Règles</button><button id="b-arch">Archives</button></nav>
+    <h1><a href="./index.html">Transiliendoku</a></h1>
+    <nav>
+      <button id="b-rules">Règles</button>
+      <a id="b-arch" href="archives.html">Archives</a>
+    </nav>
   </header>
 
   <main>
@@ -34,7 +37,7 @@ tchou tchou regardez le train que j'ai trouvé sur emojicombos :D
     <p id="lives" aria-label="Vies restantes"></p>
     <div id="grid"></div>
     <p id="msg" role="status"></p>
-    <button id="b-end" hidden>Voir le résultat</button>
+    <div class="archive-actions"><button id="b-giveup">Abandonner et voir les solutions</button><button id="b-end" hidden>Voir le résultat</button></div>
   </main>
 
   <footer>Projet non officiel. Données : © Île-de-France Mobilités, licence ODbL (jeu de données « Arrêts et lignes associées »).</footer>

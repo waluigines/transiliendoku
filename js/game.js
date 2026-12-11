@@ -1,16 +1,16 @@
 import RAW from "../data/stations.js";
-import FROZEN from "../data/frozen.js";
 
-export const START = "2026-12-10";   // date de la grille n°1
+export const START = "2026-12-01";   // date de la grille n°1
 export const MAX_ERR = 3;
+export const KEEP_DAYS = 31;   // seules les 31 dernières grilles (aujourd'hui inclus) sont conservées
 
 export function norm(s) {
   return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-'’]/g, " ").trim();
 }
 
-// [nom, lignes Transilien, correspondances RER, correspondances métro, département]
-export const STATIONS = RAW.map(([name, l, r, m, dept]) => ({
-  name, key: norm(name), dept, lines: [...l], rer: [...r], metro: m ? m.split(" ") : []
+// [nom, lignes Transilien, correspondances RER, correspondances métro, département, zone, latitude, longitude]
+export const STATIONS = RAW.map(([name, l, r, m, dept, zone = "", lat = null, lon = null]) => ({
+  name, key: norm(name), dept, lines: [...l], rer: [...r], metro: m ? m.split(" ") : [], zone: zone ? +zone : null, lat, lon
 }));
 
 // ---------- Critères ----------
@@ -23,7 +23,8 @@ const LINES = {
 const DEPTS = { 75: "Paris", 77: "Seine-et-Marne", 78: "Yvelines", 91: "Essonne", 92: "Hauts-de-Seine", 93: "Seine-Saint-Denis", 94: "Val-de-Marne", 95: "Val-d'Oise" };
 
 export const CRITERIA = [];
-const add = (type, id, label, help, test) => CRITERIA.push({ type, id, label, help, test });
+// Un critère n'est ajouté que s'il concerne au moins 3 gares (sinon il rendrait les grilles injouables)
+const add = (type, id, label, help, test) => { if (STATIONS.filter(test).length >= 3) CRITERIA.push({ type, id, label, help, test }); };
 for (const [k, v] of Object.entries(LINES)) add("line", "l" + k, `Ligne ${k}`, `Gares desservies par la ligne ${k} du Transilien (${v}).`, s => s.lines.includes(k));
 for (const k of "ABCDE") add("rer", "r" + k, `Correspondance RER ${k}`, `Gares où l'on peut prendre le RER ${k} (correspondance avec une ligne Transilien).`, s => s.rer.includes(k));
 add("rer", "rx", "Correspondance RER", "Gares en correspondance avec au moins une ligne de RER.", s => s.rer.length > 0);
@@ -33,6 +34,16 @@ STATIONS.forEach(s => s.metro.forEach(l => metroCount[l] = (metroCount[l] || 0) 
 for (const [l, n] of Object.entries(metroCount)) if (n >= 3) add("metro", "m" + l, `Correspondance métro ${l}`, `Gares en correspondance avec la ligne ${l} du métro.`, s => s.metro.includes(l));
 add("misc", "x", "2 lignes Transilien ou plus", "Gares desservies par au moins deux lignes Transilien (H, J, K, L, N, P, R, U, V).", s => s.lines.length > 1);
 add("misc", "n", "Aucune correspondance RER ni métro", "Gares sans correspondance avec le RER ni avec le métro.", s => !s.rer.length && !s.metro.length);
+add("misc", "x1", "Desservie par une seule ligne", "Gares desservies par une seule ligne Transilien.", s => s.lines.length === 1);
+add("rer", "rc2", "Correspondance avec 2 RER ou +", "Gares en correspondance avec au moins deux lignes de RER.", s => s.rer.length >= 2);
+add("metro", "mc2", "Correspondance avec 2 lignes de métro ou +", "Gares en correspondance avec au moins deux lignes de métro.", s => s.metro.length >= 2);
+for (let z = 1; z <= 5; z++) add("zone", "z" + z, `En zone ${z}`, `Gares situées en zone tarifaire ${z}.`, s => s.zone === z);
+add("zone", "z4p", "En zone 4 ou +", "Gares situées en zone tarifaire 4 ou 5.", s => s.zone >= 4);
+// Points cardinaux : par rapport aux limites de Paris intra-muros
+add("geo", "gw", "À l'ouest de Paris", "Gares situées plus à l'ouest que Paris (longitude inférieure à 2,22° E).", s => s.lon != null && s.lon < 2.22);
+add("geo", "ge", "À l'est de Paris", "Gares situées plus à l'est que Paris (longitude supérieure à 2,47° E).", s => s.lon != null && s.lon > 2.47);
+add("geo", "gn", "Au nord de Paris", "Gares situées plus au nord que Paris (latitude supérieure à 48,90° N).", s => s.lat != null && s.lat > 48.90);
+add("geo", "gs", "Au sud de Paris", "Gares situées plus au sud que Paris (latitude inférieure à 48,815° N).", s => s.lat != null && s.lat < 48.815);
 for (const [k, v] of Object.entries(DEPTS)) add("dept", "d" + k, `${v} (${k})`, `Gares situées dans le département ${v} (${k}).`, s => s.dept === k);
 add("name", "s", "Nom : « Saint… »", "Le nom de la gare commence par « Saint ».", s => s.key.startsWith("saint "));
 add("name", "sur", "Nom : « …-sur-… »", "Le nom de la gare contient « -sur- ».", s => s.key.includes(" sur "));
@@ -67,7 +78,7 @@ export function generateGrid(date) {
     if (!balanced(p)) continue;
     const rows = p.slice(0, 3), cols = p.slice(3);
     const ans = rows.flatMap(r => cols.map(c => answersOf(r, c)));
-    if (ans.every(a => a.length >= min) && solvable(ans)) return { rows, cols, ans };
+    if (ans.every(a => a.length >= min) && solvable(ans)) return { rows, cols, ans, min };
   }
 
   // Dernier recours garanti : on utilise les critères les plus larges et on
@@ -77,21 +88,47 @@ export function generateGrid(date) {
   if (fallbackLines.length === 3 && fallbackDepts.length === 3) {
     const rows = fallbackLines, cols = fallbackDepts;
     const ans = rows.flatMap(r => cols.map(c => answersOf(r, c)));
-    if (solvable(ans)) return { rows, cols, ans };
+    if (solvable(ans)) return { rows, cols, ans, min: 0 };
   }
 
   const broad = CRITERIA.find(c => c.id === "rx") ?? CRITERIA[0];
   const rows = [broad, broad, broad], cols = [broad, broad, broad];
   const ans = rows.flatMap(r => cols.map(c => answersOf(r, c)));
-  return { rows, cols, ans };
+  return { rows, cols, ans, min: 0 };
 }
-// Une grille figée (data/frozen.js) prime sur la génération : les archives ne changent plus quand les données sont mises à jour
-export const makeGrid = date => FROZEN[date] ?? generateGrid(date);
+// Grilles figées : un fichier par mois (data/frozen/AAAA-MM.json), chargé à la demande.
+// Une grille figée dont une réponse n'existe plus dans stations.js est ignorée (elle est regénérée).
+const cache = {}, known = new Set(STATIONS.map(s => s.name));
+const frozenMonth = m => cache[m] ??= fetch(`data/frozen/${m}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+export async function getGrid(date) {
+  const f = (await frozenMonth(date.slice(0, 7)))[date];
+  return f && f.ans.flat().every(n => known.has(n)) ? f : generateGrid(date);
+}
 
 // ---------- Dates & sauvegarde ----------
 export const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
 export const dayNumber = d => Math.round((Date.parse(d) - Date.parse(START)) / 864e5) + 1;
-export function allDates() { const out = [], end = today(); for (let d = new Date(end); d.toISOString().slice(0, 10) >= START; d.setUTCDate(d.getUTCDate() - 1)) out.push(d.toISOString().slice(0, 10)); return out; }
+// Plus ancienne date conservée : il y a KEEP_DAYS - 1 jours (ou START si le jeu est plus récent)
+export function oldest() {
+  const d = new Date(today() + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (KEEP_DAYS - 1));
+  const s = d.toISOString().slice(0, 10); return s > START ? s : START;
+}
+// Dates jouables, de la plus récente à la plus ancienne
+export function allDates() {
+  const out = [], lo = oldest();
+  for (let d = new Date(today() + "T12:00:00Z"); d.toISOString().slice(0, 10) >= lo; d.setUTCDate(d.getUTCDate() - 1)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
+// Supprime du navigateur les parties plus anciennes que la fenêtre
+export function purgeOld() {
+  try {
+    const lo = oldest();
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const m = /^transiliendoku:(\d{4}-\d\d-\d\d)$/.exec(localStorage.key(i));
+      if (m && m[1] < lo) localStorage.removeItem(localStorage.key(i));
+    }
+  } catch { }
+}
 
 const key = d => "transiliendoku:" + d;
 export function load(d) {
@@ -99,4 +136,4 @@ export function load(d) {
   return { cells: Array(9).fill(null), rej: Array.from({ length: 9 }, () => []), err: 0 };
 }
 export function save(d, s) { try { localStorage.setItem(key(d), JSON.stringify(s)); } catch { } }
-export const status = s => s.err >= MAX_ERR ? "lost" : s.cells.every(Boolean) ? "won" : "playing";
+export const status = s => s.gaveUp || s.err >= MAX_ERR ? "lost" : s.cells.every(Boolean) ? "won" : "playing";
