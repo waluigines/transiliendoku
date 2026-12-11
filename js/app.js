@@ -30,7 +30,7 @@ function head(c) {
     ? `<img class="criterion-icon" src="public/assets/icons/${iconFile}" alt="" width="32" height="32">`
     : "";
   b.innerHTML = `${icon}<span>${esc(c.label)}</span>`;
-  b.insertAdjacentHTML("beforeend", `<span class="candidate-count">?</span>`);
+  b.insertAdjacentHTML("beforeend", `<span class="explain-category">?</span>`);
   b.onclick = () => open(`<h2>${esc(c.label)}</h2><p>${esc(c.help)}</p>`); return b;
 }
 
@@ -49,7 +49,7 @@ function render() {
       b.textContent = st.cells[i];
       if (!st.cells[i]) {   // nombre de réponses encore possibles dans la case
         const n = over ? grid.ans[i].length : grid.ans[i].filter(a => !used.has(a)).length;
-        //b.insertAdjacentHTML("beforeend", `<span class="candidate-count" title="Réponses possibles">${n}</span>`);
+        //b.insertAdjacentHTML("beforeend", `<span class="explain-category" title="Réponses possibles">${n}</span>`);
       }
       b.dataset.cell = String(i);
       b.disabled = !over && !!st.cells[i];
