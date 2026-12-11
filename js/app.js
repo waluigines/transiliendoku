@@ -118,7 +118,16 @@ $("#b-giveup").onclick = () => {
   $("#no").onclick = () => dlg.close();
   $("#yes").onclick = () => { dlg.close(); st.gaveUp = true; save(date, st); render(); end(); };
 };
-$("#b-rules").onclick = () => open(`<h2>Règles du jeu</h2><ul class="rules"><li>Chaque ligne et chaque colonne indiquent un critère. Une gare est correcte si elle vérifie les deux critères de sa case.</li><li>Cliquez sur une case, cherchez une gare puis validez-la. Le petit chiffre indique le nombre de réponses encore disponibles dans cette case.</li><li>Une gare ne peut être utilisée qu'une seule fois dans la grille.</li><li>Vous disposez de ${MAX_ERR} erreurs. Une gare refusée devient rouge pendant un instant et reste exclue uniquement de cette case.</li><li>Une gare placée est définitive. Appuyez sur un critère pour lire son explication.</li><li>Trouvez les 9 gares pour gagner, ou abandonnez pour voir les solutions. Une nouvelle grille paraît chaque jour ; les jours précédents restent accessibles dans les archives.</li></ul>`);
+$("#b-rules").onclick = () => open(`<h2>Règles du jeu</h2>
+  <ul class="rules">
+    <li>Le but du jeu est de remplir les 9 cases avec des gares des transiliens du réseau IDFM qui correspondent à la fois au critère de la ligne et à celui de la colonne.</li>
+    <li>Vous n'avez droit qu'à ${MAX_ERR} erreurs dans une partie.</li>
+    <li>Une gare placée dans la grillene peut être utilisée qu'une seule fois, elle ne peut être ni modifiée ni réutilisée ailleurs.</li>
+    <li>Vous disposez de ${MAX_ERR} erreurs. Une gare refusée devient rouge pendant un instant et reste exclue uniquement de cette case.</li>
+    <li>Appuyez sur une catégorie si elle n'est pas claire pour lire son explication.</li>
+    <li>À la fin de la partie, vous pouvez cliquer sur les cases pour consulter les réponses possibles.</li>
+    <li>Une nouvelle grille paraît chaque jour, les jours précédents restent accessibles dans les archives (seules les archives des 30 derniers jours sont disponibles).</li>
+  </ul>`);
 $("#b-end").onclick = end;
 $("#x").onclick = () => dlg.close();
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });

@@ -173,7 +173,7 @@ h2 { margin-top: 0; font-size: 1.1rem; padding-right: 2rem }
 .rules { text-align: left; padding-left: 1.3rem }
 .rules li { margin: .55rem 0 }
 .mine { font-weight: 700 }
-.mine::after { content: " ✅" }
+/* .mine::after { content: " ✅" } */
 .archive-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem }
 
 /* ---------- page des archives (liste) ---------- */
