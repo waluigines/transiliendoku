@@ -46,7 +46,7 @@ function render() {
       b.textContent = st.cells[i];
       if (!st.cells[i]) {   // nombre de réponses encore possibles dans la case
         const n = over ? grid.ans[i].length : grid.ans[i].filter(a => !used.has(a)).length;
-        b.insertAdjacentHTML("beforeend", `<span class="candidate-count" title="Réponses possibles">${n}</span>`);
+        //b.insertAdjacentHTML("beforeend", `<span class="candidate-count" title="Réponses possibles">${n}</span>`);
       }
       b.dataset.cell = String(i);
       b.disabled = !over && !!st.cells[i];
