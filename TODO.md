@@ -1,8 +1,7 @@
 UI 
 - modifier le header pour qu'il fasse moins vide
-- améliorer le popup des règles
+- améliorer les popup : règles, fin de partie, abandon ect
 - améliorer l'affichage des résultats une fois la partie finie (juste changer de couleur)
-- améliorer le popup de fin de partie (gagné/perdu)
 - modifier le footer (ajouter tout ce qui est faq, contact ect...)
 
 

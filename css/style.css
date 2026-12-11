@@ -84,7 +84,6 @@ nav button,
 nav a,
 #b-end,
 #b-giveup,
-#share,
 .archive-actions button {
     display: inline-block;
     background: var(--card);
@@ -105,7 +104,6 @@ nav button:hover,
 nav a:hover,
 #b-end:hover,
 #b-giveup:hover,
-#share:hover,
 .archive-actions button:hover {
     background: var(--head);
     border-color: #b7c3d5
@@ -354,6 +352,15 @@ h2 {
     flex-wrap: wrap;
     gap: .5rem;
     margin-top: 1rem
+}
+
+.share-actions button:disabled {
+    cursor: wait;
+    opacity: .65
+}
+
+.share-actions + #share-status {
+    margin-bottom: 0
 }
 
 /* ---------- page des archives (liste) ---------- */

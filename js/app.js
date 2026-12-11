@@ -105,14 +105,131 @@ function answers(i) {
   open(`<h2>${esc(r.label)} et ${esc(c.label)}</h2><p>${grid.ans[i].length} réponse(s) possible(s)</p><ul class="plain">${grid.ans[i].map(n => `<li${n === st.cells[i] ? ' class="mine"' : ""}>${esc(n)}</li>`).join("")}</ul>`);
 }
 
+function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+  const lines = [];
+  let line = "";
+  for (const word of text.split(/\s+/)) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else line = candidate;
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    let last = lines[maxLines - 1];
+    while (last && ctx.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
+    lines[maxLines - 1] = `${last}…`;
+  }
+  return lines;
+}
+
+function drawCanvasText(ctx, text, x, y, maxWidth, font, maxLines, lineHeight, color) {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const lines = wrapCanvasText(ctx, text, maxWidth, maxLines);
+  const firstY = y - (lines.length - 1) * lineHeight / 2;
+  lines.forEach((line, i) => ctx.fillText(line, x, firstY + i * lineHeight));
+}
+
+function makeResultImage(number, won) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 1500;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Impossible de créer l’image de la grille.");
+
+  ctx.fillStyle = "#f3f4f8";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  drawCanvasText(ctx, "Transiliendoku", 600, 78, 1050, "700 56px system-ui, sans-serif", 1, 64, "#202838");
+  drawCanvasText(ctx, `Grille n°${number} · ${fmt(date)}`, 600, 142, 1050, "500 28px system-ui, sans-serif", 1, 36, "#737d8e");
+
+  const x = 48, y = 210, size = 276;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const px = x + c * size, py = y + r * size;
+      const isHeader = r === 0 || c === 0;
+      const index = (r - 1) * 3 + c - 1;
+      ctx.fillStyle = isHeader ? "#e9edf5" : st.cells[index] ? "#dce8f7" : "#f3e3e3";
+      ctx.fillRect(px + 4, py + 4, size - 8, size - 8);
+      ctx.strokeStyle = "#d6dbe5";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(px + 4, py + 4, size - 8, size - 8);
+
+      const label = r === 0 && c === 0
+        ? "Transiliendoku"
+        : r === 0 ? grid.cols[c - 1].label
+          : c === 0 ? grid.rows[r - 1].label
+            : st.cells[index] || "—";
+      drawCanvasText(ctx, label, px + size / 2, py + size / 2, size - 36,
+        isHeader ? "700 25px system-ui, sans-serif" : "600 27px system-ui, sans-serif",
+        isHeader ? 5 : 4, 34, "#202838");
+    }
+  }
+
+  const filled = st.cells.filter(Boolean).length;
+  drawCanvasText(ctx, `${won ? "Grille complétée" : st.gaveUp ? "Partie abandonnée" : "Plus de vies"} · ${filled}/9 cases · ${st.err} erreur(s)`,
+    600, 1380, 1100, "600 28px system-ui, sans-serif", 1, 36, "#202838");
+  drawCanvasText(ctx, location.href.split("#")[0], 600, 1440, 1100, "400 20px system-ui, sans-serif", 1, 28, "#737d8e");
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("La création de l’image a échoué.")), "image/png");
+  });
+}
+
+function downloadResultImage(blob, number) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `transiliendoku-${number}.png`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
 function end() {
   const won = status(st) === "won", n = dayNumber(date);
-  const squares = [0, 1, 2].map(r => [0, 1, 2].map(c => st.cells[r * 3 + c] ? "🟩" : "⬛").join("")).join("\n");
-  const text = `Transiliendoku #${n}\n${squares}\n${"❤️".repeat(Math.max(0, MAX_ERR - st.err))}${"🖤".repeat(Math.min(MAX_ERR, st.err))}\n${location.href.split("#")[0]}`;
-  open(`<h2>${won ? "Grille complétée 🎉" : st.gaveUp ? "Partie abandonnée" : "Plus de vies 😞"}</h2><p>${st.cells.filter(Boolean).length}/9 cases, ${st.err} erreur(s).</p><p>Cliquez sur les cases de la grille pour voir les réponses possibles.</p><button id="share">Copier le résultat</button>`);
-  $("#share").onclick = async e => {
-    try { await navigator.clipboard.writeText(text); e.target.textContent = "Copié !"; }
-    catch { e.target.textContent = "Copie impossible"; }
+  const shareText = `Je viens de terminer la grille #${n} de Transiliendoku ! 🚆\n${location.href.split("#")[0]}`;
+  const filename = `transiliendoku-${n}.png`;
+  open(`<h2>${won ? "Grille complétée 🎉" : st.gaveUp ? "Partie abandonnée" : "Plus de vies 😞"}</h2>
+    <p>${st.cells.filter(Boolean).length}/9 cases, ${st.err} erreur(s).</p>
+    <p>Cliquez sur les cases de la grille pour voir les réponses possibles.</p>
+    <div class="archive-actions share-actions"><button id="share-x" disabled>Partager sur X</button><button id="download-image" disabled>Télécharger l’image</button></div>
+    <p id="share-status" class="muted" role="status">Préparation de l’image…</p>`);
+
+  const shareButton = $("#share-x"), downloadButton = $("#download-image"), shareStatus = $("#share-status");
+  let imageBlob;
+  Promise.resolve().then(() => makeResultImage(n, won)).then(blob => {
+    imageBlob = blob;
+    shareButton.disabled = downloadButton.disabled = false;
+    shareStatus.textContent = "Image prête.";
+  }).catch(error => {
+    console.error(error);
+    shareStatus.textContent = "Impossible de générer l’image. Réessayez.";
+  });
+
+  downloadButton.onclick = () => downloadResultImage(imageBlob, n);
+  shareButton.onclick = async () => {
+    const file = new File([imageBlob], filename, { type: "image/png" });
+    if (navigator.share && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: shareText, title: "Transiliendoku" });
+        shareStatus.textContent = "Choisissez X dans le menu de partage pour publier l’image.";
+      } catch (error) {
+        if (error?.name === "AbortError") {
+          shareStatus.textContent = "Partage annulé.";
+          return;
+        }
+        console.error(error);
+        shareStatus.textContent = "Le partage direct n’a pas fonctionné. Téléchargez l’image pour l’ajouter à votre publication.";
+      }
+      return;
+    }
+
+    downloadResultImage(imageBlob, n);
+    window.open(`https://x.com/intent/post?text=${encodeURIComponent(shareText)}`, "_blank", "noopener");
+    shareStatus.textContent = "Image téléchargée. Ajoutez-la dans le composeur X avant de publier.";
   };
 }
 
