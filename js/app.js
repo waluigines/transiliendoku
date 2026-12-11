@@ -14,6 +14,7 @@ async function route() {
   date = d; grid = g; st = load(d);
   $("#msg").textContent = "";
   render();
+  if (status(st) !== "playing") end();
 }
 
 function head(c) {
@@ -87,17 +88,18 @@ function search(i) {
 }
 
 function pick(i, name) {
-  dlg.close();
   const good = grid.ans[i].includes(name);
   if (good) st.cells[i] = name;
   else { st.err++; st.rej[i].push(name); }
+  const finished = status(st) !== "playing";
+  if (!finished) dlg.close();
   save(date, st);
   render();
   if (!good) {
     const cell = [...$("#grid").querySelectorAll(".cell")].find(b => b.dataset.cell === String(i));
     if (cell) { cell.classList.add("wrong"); setTimeout(() => cell.classList.remove("wrong"), 650); }
   }
-  if (status(st) !== "playing") end();
+  if (finished) end();
 }
 
 function answers(i) {
@@ -190,10 +192,12 @@ function downloadResultImage(blob, number) {
 
 function end() {
   const won = status(st) === "won", n = dayNumber(date);
+  const result = won ? "Gagné 🎉" : "Perdu 😞";
+  const details = st.gaveUp ? "Partie abandonnée." : won ? "Grille complétée !" : "Plus de vies.";
   const shareText = `Je viens de terminer la grille #${n} de Transiliendoku ! 🚆\n${location.href.split("#")[0]}`;
   const filename = `transiliendoku-${n}.png`;
-  open(`<h2>${won ? "Grille complétée 🎉" : st.gaveUp ? "Partie abandonnée" : "Plus de vies 😞"}</h2>
-    <p>${st.cells.filter(Boolean).length}/9 cases, ${st.err} erreur(s).</p>
+  open(`<h2>${result}</h2>
+    <p>${details} ${st.cells.filter(Boolean).length}/9 cases, ${st.err} erreur(s).</p>
     <p>Cliquez sur les cases de la grille pour voir les réponses possibles.</p>
     <div class="archive-actions share-actions"><button id="share-x" disabled>Partager sur X</button><button id="download-image" disabled>Télécharger l’image</button></div>
     <p id="share-status" class="muted" role="status">Préparation de l’image…</p>`);
@@ -236,7 +240,7 @@ function end() {
 $("#b-giveup").onclick = () => {
   open(`<h2>Abandonner la partie ?</h2><p>Les réponses possibles de chaque case seront affichées.</p><div class="archive-actions"><button id="yes">Abandonner</button><button id="no">Continuer</button></div>`);
   $("#no").onclick = () => dlg.close();
-  $("#yes").onclick = () => { dlg.close(); st.gaveUp = true; save(date, st); render(); end(); };
+  $("#yes").onclick = () => { st.gaveUp = true; save(date, st); render(); end(); };
 };
 $("#b-rules").onclick = () => open(`<h2>Règles du jeu</h2>
   <ul class="rules">
