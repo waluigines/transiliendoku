@@ -119,22 +119,12 @@ footer { text-align: center; color: var(--muted); font-size: .75rem; padding: 1r
 }
 
 .criterion-icon {
-    display: inline-grid;
-    place-items: center;
     width: 2rem;
     height: 2rem;
     margin: 0 auto .35rem;
-    border-radius: 50%;
-    background: var(--card);
-    color: #34445c;
-    border: 2px solid currentColor;
-    font-size: .8rem;
-    font-weight: 700
+    display: block;
+    object-fit: contain
 }
-
-.criterion-icon.rer, .criterion-icon.metro { width: auto; border-radius: 999px; padding: 0 .45rem }
-.line-H { color: #8cc63f } .line-J { color: #b5b900 } .line-K { color: #9b6bb0 } .line-L { color: #9b9ba0 } .line-N { color: #00a6a6 }
-.line-P { color: #765caa } .line-R { color: #ca7b19 } .line-U { color: #b9a02a } .line-V { color: #6fc2a4 }
 
 .life {
     display: inline-block;

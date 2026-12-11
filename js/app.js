@@ -16,17 +16,19 @@ async function route() {
   render();
 }
 
-// Icônes : lettre de la ligne Transilien, « RER A », « M 14 »… (critères génériques sans lettre)
 function head(c) {
   const b = document.createElement("button"); b.className = "head";
   const sfx = c.id.slice(1);
-  const icon = c.type === "line"
-    ? `<span class="criterion-icon line-${esc(sfx)}" aria-hidden="true">${esc(sfx)}</span>`
+  const iconFile = c.type === "line"
+    ? `Train-${esc(sfx)}.svg`
     : c.type === "rer"
-      ? `<span class="criterion-icon rer" aria-hidden="true">RER${/^[A-E]$/.test(sfx) ? " " + sfx : ""}</span>`
+      ? /^[A-E]$/.test(sfx) ? `RER-${sfx}.svg` : "RER.svg"
       : c.type === "metro"
-        ? `<span class="criterion-icon metro" aria-hidden="true">M${/^\d+B?$/.test(sfx) ? " " + sfx : ""}</span>`
+        ? /^[\d]+(?:bis)?$/i.test(sfx) ? `Métro-${sfx.toLowerCase()}.svg` : "Métro.svg"
         : "";
+  const icon = iconFile
+    ? `<img class="criterion-icon" src="public/assets/icons/${iconFile}" alt="" width="32" height="32">`
+    : "";
   b.innerHTML = `${icon}<span>${esc(c.label)}</span>`;
   b.onclick = () => open(`<h2>${esc(c.label)}</h2><p>${esc(c.help)}</p>`); return b;
 }

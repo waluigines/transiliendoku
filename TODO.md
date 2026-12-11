@@ -3,7 +3,7 @@ UI
 - modifier le header, le favicon, le footer ect
 - améliorer le popup des règles
 - améliorer l'affichage des résultats une fois la partie finie (juste changer de couleur)
-- ajouter les images des lignes de train
+- améliorer le popup de fin de partie (gagné/perdu)
 
 
 Technique
