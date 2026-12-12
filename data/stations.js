@@ -1,4 +1,4 @@
-// Généré le 2026-12-11 par tools/build-stations.mjs — NE PAS ÉDITER À LA MAIN (utiliser tools/overrides.json).
+// Généré le 2026-12-12 par tools/build-stations.mjs — NE PAS ÉDITER À LA MAIN (utiliser tools/overrides.json).
 // Source : Île-de-France Mobilités, « Arrêts et lignes associées », licence ODbL.
 // Ligne = [nom, lignes Transilien, correspondances RER, correspondances métro (séparées par des espaces), département, zone, latitude, longitude]
 export default [
