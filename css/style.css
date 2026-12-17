@@ -537,6 +537,16 @@ h2 {
     margin-top: 1rem
 }
 
+.share-actions {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.share-actions button {
+    display: inline-flex;
+    flex-wrap: nowrap;
+}
+
 .share-actions button:disabled {
     cursor: wait;
     opacity: .65

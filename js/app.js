@@ -240,7 +240,7 @@ function end() {
     ${series ? `<p class="streak-summary">Série actuelle ${streakBadge(series)}</p>` : ""}
     <img id="result-image" class="result-preview" alt="Image de la grille n°${n}">
     <p>Cliquez sur une case pour voir toutes ses réponses possibles.</p>
-    <div class="archive-actions share-actions"><button id="copy-result">Copier le résultat</button><button id="share-x">Partager sur X</button><button id="download-image" disabled>Télécharger l’image</button></div>
+    <div class="archive-actions share-actions"><button id="copy-result">Copier le résultat</button><button id="share-x">Partager sur Twitter</button><button id="download-image" disabled>Télécharger l’image</button></div>
     <p id="share-status" class="muted" role="status">Préparation de l’image…</p>`);
 
   const shareStatus = $("#share-status");
@@ -277,7 +277,7 @@ function end() {
     }
   };
   $("#share-x").onclick = () => {
-    window.open(`https://x.com/intent/post?text=${encodeURIComponent(shareText)}`, "_blank", "noopener");
+    window.open(`https://twitter.com/intent/post?text=${encodeURIComponent(shareText)}`, "_blank", "noopener");
     shareStatus.textContent = "Publication X ouverte.";
   };
 }
