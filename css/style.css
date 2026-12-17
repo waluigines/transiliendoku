@@ -73,11 +73,48 @@ header {
     border-bottom: 1px solid var(--line)
 }
 
-h1 {
-    margin: 0;
-    font-size: 1.4rem;
-    font-weight: 750;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow: var(--shadow)
+}
+
+.brand strong,
+.brand small {
+    display: block
+}
+
+.brand strong {
+    font-size: 1.25rem;
     letter-spacing: -.035em
+}
+
+.brand small {
+    margin-top: -.1rem;
+    color: var(--muted);
+    font-size: .72rem
+}
+
+.header-streak {
+    display: inline-block;
+    margin-right: .25rem;
+    color: var(--accent);
+    font-size: .82rem;
+    font-weight: 750
 }
 
 nav button,
@@ -93,6 +130,11 @@ nav a,
     text-decoration: none;
     font: inherit;
     transition: background-color .15s, border-color .15s
+}
+
+nav {
+    display: flex;
+    align-items: center
 }
 
 nav button,
@@ -146,7 +188,8 @@ footer {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
-    margin: 1rem 0
+    max-width: 760px;
+    margin: 1rem auto
 }
 
 .head,
@@ -160,7 +203,7 @@ footer {
     border-radius: 12px;
     background: var(--card);
     padding: .55rem;
-    min-height: clamp(110px, 20vw, 205px);
+    aspect-ratio: 1;
     box-shadow: var(--shadow);
     font-size: .85rem;
     overflow-wrap: break-word;
@@ -170,7 +213,8 @@ footer {
 
 .head {
     background: var(--head);
-    font-weight: 700
+    font-weight: 700;
+    border: 1px solid var(--ok)
 }
 
 .head:hover {
@@ -236,6 +280,21 @@ footer {
     font-weight: 700
 }
 
+.possible-count {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    min-width: 1.45rem;
+    height: 1.45rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--head);
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 800
+}
+
 .criterion-icon {
     width: 2rem;
     height: 2rem;
@@ -289,6 +348,66 @@ h2 {
     margin-top: 0;
     font-size: 1.1rem;
     padding-right: 2rem
+}
+
+.dialog-context {
+    margin: -.25rem 0 .7rem;
+    color: var(--muted);
+    font-size: .9rem
+}
+
+.dialog-summary {
+    padding: .55rem .7rem;
+    border-radius: 8px;
+    background: var(--head);
+    color: var(--accent);
+    font-weight: 750
+}
+
+.answer-list {
+    max-height: 48vh;
+    list-style: none;
+    margin: .65rem 0 0;
+    padding: 0;
+    overflow: auto
+}
+
+.answer-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem .75rem;
+    border-bottom: 1px solid var(--line)
+}
+
+.answer-list li.mine {
+    border-radius: 8px;
+    background: var(--win);
+    border-bottom-color: transparent;
+    color: var(--win-fg)
+}
+
+.answer-list small {
+    flex: 0 0 auto;
+    font-size: .72rem;
+    font-weight: 800
+}
+
+.result-preview {
+    display: inline-block;
+    margin: .35rem 0;
+    padding: .65rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    font-size: 1.15rem;
+    line-height: 1.25
+}
+
+.streak-summary {
+    color: var(--accent);
+    font-weight: 700
 }
 
 #q {
@@ -361,6 +480,11 @@ h2 {
 
 .share-actions + #share-status {
     margin-bottom: 0
+}
+
+.danger-button {
+    border-color: #d8a3a7;
+    color: #8a2c33
 }
 
 /* ---------- page des archives (liste) ---------- */
@@ -466,11 +590,26 @@ h2 {
 /* ---------- mobile ---------- */
 @media (max-width: 560px) {
     header {
-        min-height: 58px
+        min-height: 58px;
+        gap: .5rem;
+        padding-inline: .75rem
     }
 
-    h1 {
+    .brand strong {
         font-size: 1.2rem
+    }
+
+    .brand small {
+        display: none
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px
+    }
+
+    .header-streak {
+        display: none
     }
 
     #grid {
@@ -479,7 +618,6 @@ h2 {
 
     .head,
     .cell {
-        min-height: 92px;
         padding: .3rem;
         border-radius: 9px;
         font-size: .72rem
@@ -507,6 +645,5 @@ h2 {
     .head,
     .cell {
         font-size: .7rem;
-        min-height: 72px
     }
 }

@@ -137,3 +137,24 @@ export function load(d) {
 }
 export function save(d, s) { try { localStorage.setItem(key(d), JSON.stringify(s)); } catch { } }
 export const status = s => s.gaveUp || s.err >= MAX_ERR ? "lost" : s.cells.every(Boolean) ? "won" : "playing";
+
+// Nombre de jours consécutifs terminés, jusqu'à aujourd'hui.
+// Si la partie du jour est encore en cours, on démarre la série à partir d'hier.
+export function streak() {
+  let d = today();
+  if (status(load(d)) === "playing") {
+    const previous = new Date(d + "T12:00:00Z");
+    previous.setUTCDate(previous.getUTCDate() - 1);
+    d = previous.toISOString().slice(0, 10);
+  }
+  let count = 0;
+  const lo = oldest();
+  while (d >= lo) {
+    if (status(load(d)) === "playing") break;
+    count++;
+    const previous = new Date(d + "T12:00:00Z");
+    previous.setUTCDate(previous.getUTCDate() - 1);
+    d = previous.toISOString().slice(0, 10);
+  }
+  return count;
+}
