@@ -131,6 +131,13 @@ export function purgeOld() {
 }
 
 const key = d => "transiliendoku:" + d;
+const streakKey = "transiliendoku:streak";
+const previousDate = d => {
+  const previous = new Date(d + "T12:00:00Z");
+  previous.setUTCDate(previous.getUTCDate() - 1);
+  return previous.toISOString().slice(0, 10);
+};
+
 export function load(d) {
   try { const s = JSON.parse(localStorage.getItem(key(d))); if (s && s.cells) return s; } catch { }
   return { cells: Array(9).fill(null), rej: Array.from({ length: 9 }, () => []), err: 0 };
@@ -138,23 +145,68 @@ export function load(d) {
 export function save(d, s) { try { localStorage.setItem(key(d), JSON.stringify(s)); } catch { } }
 export const status = s => s.gaveUp || s.err >= MAX_ERR ? "lost" : s.cells.every(Boolean) ? "won" : "playing";
 
-// Nombre de jours consécutifs terminés, jusqu'à aujourd'hui.
-// Si la partie du jour est encore en cours, on démarre la série à partir d'hier.
-export function streak() {
-  let d = today();
-  if (status(load(d)) === "playing") {
-    const previous = new Date(d + "T12:00:00Z");
-    previous.setUTCDate(previous.getUTCDate() - 1);
-    d = previous.toISOString().slice(0, 10);
-  }
-  let count = 0;
-  const lo = oldest();
-  while (d >= lo) {
-    if (status(load(d)) === "playing") break;
+function validDate(d) {
+  if (typeof d !== "string" || !/^\d{4}-\d\d-\d\d$/.test(d)) return false;
+  const time = Date.parse(d + "T00:00:00Z");
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === d;
+}
+
+function legacyStreak() {
+  const limit = oldest();
+  let date = today();
+  if (status(load(date)) === "playing") date = previousDate(date);
+  let count = 0, lastDate = null;
+  while (date >= limit && status(load(date)) !== "playing") {
     count++;
-    const previous = new Date(d + "T12:00:00Z");
-    previous.setUTCDate(previous.getUTCDate() - 1);
-    d = previous.toISOString().slice(0, 10);
+    lastDate ??= date;
+    date = previousDate(date);
   }
-  return count;
+  return { count, lastDate };
+}
+
+function readStreak() {
+  let raw;
+  try { raw = localStorage.getItem(streakKey); } catch (error) {
+    console.error("Impossible de lire la série enregistrée.", error);
+    return { count: 0, lastDate: null };
+  }
+  if (raw !== null) {
+    try {
+      const saved = JSON.parse(raw);
+      if (Number.isInteger(saved.count) && saved.count > 0 && validDate(saved.lastDate)) return saved;
+      console.warn("La série enregistrée est invalide, tentative de récupération depuis les grilles.");
+    } catch (error) {
+      console.warn("La série enregistrée est illisible, tentative de récupération depuis les grilles.", error);
+    }
+  }
+
+  const migrated = legacyStreak();
+  if (migrated.count) {
+    try { localStorage.setItem(streakKey, JSON.stringify(migrated)); } catch (error) {
+      console.error("Impossible d’enregistrer la série récupérée.", error);
+    }
+  }
+  return migrated;
+}
+
+// Record completion against the date of the grid, not the page currently open.
+export function recordStreak(date) {
+  if (!validDate(date)) throw new TypeError("La date de la grille est invalide.");
+  const current = readStreak();
+  if (current.lastDate && date <= current.lastDate) return;
+
+  const next = {
+    count: current.lastDate === previousDate(date) ? current.count + 1 : 1,
+    lastDate: date
+  };
+  try { localStorage.setItem(streakKey, JSON.stringify(next)); } catch (error) {
+    console.error("Impossible d’enregistrer la série.", error);
+  }
+}
+
+// Keep yesterday's streak visible until today's grid is completed.
+export function streak() {
+  const saved = readStreak();
+  const date = today();
+  return saved.lastDate === date || saved.lastDate === previousDate(date) ? saved.count : 0;
 }

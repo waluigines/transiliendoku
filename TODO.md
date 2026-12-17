@@ -1,6 +1,6 @@
 UI 
 - améliorer les popup : règles, fin de partie (gagné ou perdu), ect...
-- modifier l'ui des streaks (remplacer tous les emoji fire par l'image burn.png et écrire en orange foncé/rouge et faire un span ovale autour)
+- améliorer l'ui des boutons et des popups (quoique simple comme ça c'est bien)
 - modifier l'ui de la photo générée par la suite
 
 

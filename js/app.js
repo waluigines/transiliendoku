@@ -1,4 +1,4 @@
-import { STATIONS, MAX_ERR, oldest, purgeOld, getGrid, norm, today, dayNumber, load, save, status, streak } from "./game.js";
+import { STATIONS, MAX_ERR, oldest, purgeOld, getGrid, norm, today, dayNumber, load, save, status, streak, recordStreak } from "./game.js";
 
 
 const $ = s => document.querySelector(s), dlg = $("#dlg"), body = $("#body");
@@ -118,6 +118,7 @@ function pick(i, name) {
   const finished = status(st) !== "playing";
   if (!finished) dlg.close();
   save(date, st);
+  if (finished) recordStreak(date);
   render();
   if (!good) {
     const cell = [...$("#grid").querySelectorAll(".cell")].find(b => b.dataset.cell === String(i));
@@ -288,7 +289,7 @@ $("#b-giveup").onclick = () => {
     <p>La grille sera terminée et toutes les réponses possibles seront affichées.</p>
     <div class="archive-actions"><button id="yes" class="danger-button">Abandonner</button><button id="no">Continuer</button></div>`);
   $("#no").onclick = () => dlg.close();
-  $("#yes").onclick = () => { st.gaveUp = true; save(date, st); render(); end(); };
+  $("#yes").onclick = () => { st.gaveUp = true; save(date, st); recordStreak(date); render(); end(); };
 };
 $("#b-rules").onclick = () => open(`<h2>Règles du jeu</h2>
   <ul class="rules">
