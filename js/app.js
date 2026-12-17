@@ -11,7 +11,7 @@ const open = html => {
   if (!dlg.open) dlg.showModal();
 };
 const fmt = d => new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const streakBadge = count => `<span class="streak-badge"><img src="public/assets/burn.png" alt="">${count} jour${count > 1 ? "s" : ""}</span>`;
+const streakBadge = count => `<span class="streak-badge"><img src="public/assets/burn.png" alt="">${count}</span>`;
 let date, grid, st, routeId = 0;
 
 
