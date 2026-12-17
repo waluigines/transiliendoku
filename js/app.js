@@ -237,7 +237,7 @@ function end() {
   const series = streak();
   open(`<h2>${result}</h2>
     <p>${details} ${filled}/9 cases.</p>
-    ${series ? `<p class="streak-summary">Série actuelle : ${streakBadge(series)}</p>` : ""}
+    ${series ? `<p class="streak-summary">Série actuelle ${streakBadge(series)}</p>` : ""}
     <img id="result-image" class="result-preview" alt="Image de la grille n°${n}">
     <p>Cliquez sur une case pour voir toutes ses réponses possibles.</p>
     <div class="archive-actions share-actions"><button id="copy-result">Copier le résultat</button><button id="share-x">Partager sur X</button><button id="download-image" disabled>Télécharger l’image</button></div>
