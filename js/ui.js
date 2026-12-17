@@ -12,11 +12,11 @@ export const streakBadge = count => `<span class="streak-badge"><img src="public
 const pageLayouts = {
   game: {
     navigation: '<button id="b-rules">Règles</button><a id="b-arch" href="archives.html">Archives</a>',
-    footer: "Projet non officiel. Données : © Île-de-France Mobilités, licence ODbL (jeu de données « Arrêts et lignes associées »)."
+    footer: "Projet non officiel. Données : © Île-de-France Mobilités, licence ODbL (jeu de données « Arrêts et lignes associées »). Faut vraiment que je me bouge et que je fasse un footer"
   },
   archives: {
     navigation: '<a href="index.html">Grille du jour</a>',
-    footer: "Seules les grilles des 31 derniers jours sont conservées."
+    footer: "Seules les grilles des 31 derniers jours sont conservées. Faudrait faire un meilleur footer j'ai un peu la flemme"
   }
 };
 

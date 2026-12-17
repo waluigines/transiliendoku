@@ -262,20 +262,20 @@ footer {
 }
 
 .station-network,
-.station-network > span {
+.station-network>span {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: .12rem
 }
 
-.station-network > img {
+.station-network>img {
     width: 1rem;
     height: 1rem;
     object-fit: contain
 }
 
-.station-network > span img {
+.station-network>span img {
     width: 1.1rem;
     height: 1.1rem;
     object-fit: contain
@@ -444,7 +444,6 @@ h2 {
     justify-content: space-between;
     gap: .75rem;
     padding: .65rem .75rem;
-    border-bottom: 1px solid var(--line)
 }
 
 .answer-list li.mine {
@@ -530,7 +529,6 @@ h2 {
     font-weight: 700
 }
 
-/* .mine::after { content: " ✅" } */
 .archive-actions {
     display: flex;
     justify-content: center;
@@ -544,7 +542,7 @@ h2 {
     opacity: .65
 }
 
-.share-actions + #share-status {
+.share-actions+#share-status {
     margin-bottom: 0
 }
 
@@ -694,12 +692,12 @@ h2 {
         gap: .2rem
     }
 
-    .station-network > img {
+    .station-network>img {
         width: .8rem;
         height: .8rem
     }
 
-    .station-network > span img {
+    .station-network>span img {
         width: .9rem;
         height: .9rem
     }

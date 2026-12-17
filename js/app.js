@@ -132,7 +132,7 @@ function answers(i) {
   open(`<h2>Réponses possibles</h2>
     <p class="dialog-context">${esc(r.label)} <span aria-hidden="true">×</span> ${esc(c.label)}</p>
     <p class="dialog-summary">${grid.ans[i].length} réponse${grid.ans[i].length > 1 ? "s" : ""} possible${grid.ans[i].length > 1 ? "s" : ""}</p>
-    <ul class="answer-list">${grid.ans[i].map(n => `<li${n === st.cells[i] ? ' class="mine"' : ""}><span>${esc(n)}</span>${n === st.cells[i] ? '<small>Votre réponse</small>' : ""}</li>`).join("")}</ul>`);
+    <ul class="answer-list">${grid.ans[i].map(n => `<li${n === st.cells[i] ? ' class="mine"' : ""}><span>${esc(n)}</span></li>`).join("")}</ul>`);
 }
 
 
@@ -284,7 +284,7 @@ function end() {
 
 
 $("#b-giveup").onclick = () => {
-  open(`<h2>Abandonner la partie ?</h2>
+  open(`<h2 class="rules-title">Abandonner la partie ?</h2>
     <p>La grille sera terminée et toutes les réponses possibles seront affichées.</p>
     <div class="archive-actions"><button id="yes" class="danger-button">Abandonner</button><button id="no">Continuer</button></div>`);
   $("#no").onclick = () => dlg.close();
