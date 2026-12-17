@@ -6,7 +6,7 @@ const CHIP = { won: "Gagnée", lost: "Perdue", started: "En cours", new: "À jou
 
 function draw() {
   const series = streak();
-  $("#header-streak").textContent = series ? `🔥 ${series}` : "";
+  $("#header-streak").innerHTML = series ? `<span class="streak-badge"><img src="public/assets/burn.png" alt="">${series} jour${series > 1 ? "s" : ""}</span>` : "";
   const dates = allDates(); let won = 0;
   $("#list").innerHTML = dates.map(d => {
     const s = load(d), n = s.cells.filter(Boolean).length, x = status(s);

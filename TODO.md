@@ -1,11 +1,11 @@
 UI 
 - améliorer les popup : règles, fin de partie (gagné ou perdu), ect...
 - modifier l'ui des streaks (remplacer tous les emoji fire par l'image burn.png et écrire en orange foncé/rouge et faire un span ovale autour)
+- modifier l'ui de la photo générée par la suite
 
 
 Technique
 - divers
-    - popup de fin de partie : modifier pour que le popup affiche l'image générée au lieu des cases 
     - afficher une fois une gare rentrée toutes les lignes qui passent par cette gare, pour pour chaque type de train son icone avant (exemple gare de massy palaiseau : <icone transilien> <icone ligne v> <saut à la ligne icone rer> <icone rer b<><icone rer c> <saut a la ligne icone metro> <icone metro 18>)
 
 - "déploiement" 

@@ -39,7 +39,17 @@ Puis ouvrez `http://localhost:8000`.
 - `data/frozen.js` : grilles quotidiennes figées pour préserver les archives.
 - `tools/build-stations.mjs` : actualise les gares depuis la source Île-de-France Mobilités.
 - `tools/freeze-grids.mjs` : fige les grilles utilisées jusqu'à aujourd'hui.
-- `tools/overrides.json` : corrections manuelles des correspondances.
+- `tools/overrides.json` : corrections manuelles des correspondances.  
+
+exemple d'utilisation : 
+```json 
+{
+  "Massy - Palaiseau": {
+    "metro": "18"
+  }
+}
+```   
+
 
 Pour mettre à jour les données :
 

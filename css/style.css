@@ -112,9 +112,26 @@ header {
 .header-streak {
     display: inline-block;
     margin-right: .25rem;
-    color: var(--accent);
     font-size: .82rem;
     font-weight: 750
+}
+
+.streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .12rem .55rem;
+    border: 1px solid #c2410c;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #9a3412;
+    white-space: nowrap
+}
+
+.streak-badge img {
+    width: 1.15rem;
+    height: 1.15rem;
+    object-fit: contain
 }
 
 nav button,
@@ -224,6 +241,55 @@ footer {
 
 .cell {
     font-size: .9rem
+}
+
+.cell.has-station {
+    gap: .3rem;
+    aspect-ratio: auto;
+    min-height: 120px
+}
+
+.station-name {
+    overflow-wrap: anywhere
+}
+
+.station-connections {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    max-width: 100%
+}
+
+.station-network,
+.station-network > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .12rem
+}
+
+.station-network > img {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain
+}
+
+.station-network > span img {
+    width: 1.1rem;
+    height: 1.1rem;
+    object-fit: contain
+}
+
+.station-line-number {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: .65rem;
+    font-weight: 800
 }
 
 .cell:not(:disabled):hover {
@@ -395,19 +461,20 @@ h2 {
 }
 
 .result-preview {
-    display: inline-block;
-    margin: .35rem 0;
-    padding: .65rem .8rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--bg);
-    font-size: 1.15rem;
-    line-height: 1.25
+    display: block;
+    width: min(100%, 236px);
+    height: auto;
+    margin: .5rem auto;
+    border-radius: 12px
 }
 
 .streak-summary {
     color: var(--accent);
     font-weight: 700
+}
+
+.streak-summary .streak-badge {
+    vertical-align: middle
 }
 
 #q {
@@ -621,6 +688,27 @@ h2 {
         padding: .3rem;
         border-radius: 9px;
         font-size: .72rem
+    }
+
+    .cell.has-station {
+        min-height: 105px;
+        gap: .2rem
+    }
+
+    .station-network > img {
+        width: .8rem;
+        height: .8rem
+    }
+
+    .station-network > span img {
+        width: .9rem;
+        height: .9rem
+    }
+
+    .station-line-number {
+        width: .9rem;
+        height: .9rem;
+        font-size: .55rem
     }
 
     .explain-category {
