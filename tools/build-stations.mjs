@@ -2,12 +2,12 @@
 // Usage : node tools/build-stations.mjs            (Node 18+)
 //         node tools/build-stations.mjs --inspect  (affiche modes et exemples pour déboguer les noms de champs)
 import { writeFile, readFile } from "node:fs/promises";
+import { norm } from "../js/shared.js";
 
 const API = "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets";
 const TRANSILIEN = ["H", "J", "K", "L", "N", "P", "R", "U", "V"], RER = ["A", "B", "C", "D", "E"];
 const METRO_RADIUS = 250, METRO_NAME_RADIUS = 700, RER_RADIUS = 600, SAME_NAME_RADIUS = 300, ZONE_RADIUS = 800; // mètres
 
-const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-'’]/g, " ").trim();
 const core = s => norm(s).replace(/^gare (de l |de la |de |du |d )?/, "").replace(/\s+/g, " ");
 const sameStation = (a, b) => { const x = core(a), y = core(b); return x === y || x.startsWith(y) || y.startsWith(x); };
 const get = (r, ...keys) => { for (const k of keys) if (r[k] != null && r[k] !== "") return r[k]; };

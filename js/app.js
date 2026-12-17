@@ -1,8 +1,9 @@
-import { STATIONS, MAX_ERR, oldest, purgeOld, getGrid, norm, today, dayNumber, load, save, status, streak, recordStreak } from "./game.js";
+import { STATIONS, MAX_ERR, oldest, purgeOld, getGrid, today, dayNumber, load, save, status, streak, recordStreak } from "./game.js";
+import { formatDate, isISODate, norm } from "./shared.js";
+import { $, esc, renderLayout, streakBadge } from "./ui.js";
 
-
-const $ = s => document.querySelector(s), dlg = $("#dlg"), body = $("#body");
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+renderLayout("game");
+const dlg = $("#dlg"), body = $("#body");
 let resultImageUrl = null;
 const open = html => {
   if (resultImageUrl) URL.revokeObjectURL(resultImageUrl);
@@ -10,14 +11,12 @@ const open = html => {
   body.innerHTML = html;
   if (!dlg.open) dlg.showModal();
 };
-const fmt = d => new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const streakBadge = count => `<span class="streak-badge"><img src="public/assets/burn.png" alt="">${count}</span>`;
 let date, grid, st, routeId = 0;
 
 
 async function route() {
   const id = ++routeId, h = location.hash.slice(1);
-  const d = /^\d{4}-\d\d-\d\d$/.test(h) && h >= oldest() && h <= today() ? h : today();
+  const d = isISODate(h) && h >= oldest() && h <= today() ? h : today();
   const g = await getGrid(d);
   if (id !== routeId) return;
   date = d; grid = g; st = load(d);
@@ -48,7 +47,7 @@ function render() {
   const over = status(st) !== "playing", used = new Set(st.cells.filter(Boolean));
   const series = streak();
   $("#header-streak").innerHTML = series ? streakBadge(series) : "";
-  $("#info").textContent = `Grille n°${dayNumber(date)} · ${fmt(date)}`;
+  $("#info").textContent = `Grille n°${dayNumber(date)} · ${formatDate(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}`;
   $("#lives").innerHTML = Array.from({ length: MAX_ERR }, (_, i) => `<span class="life ${i < MAX_ERR - st.err ? "life-active" : "life-used"}" aria-hidden="true"></span>`).join("") + `<span class="sr-only">${MAX_ERR - st.err} vie(s) restante(s)</span>`;
   $("#b-end").hidden = !over;
   $("#b-giveup").hidden = over;
@@ -177,7 +176,7 @@ function makeResultImage(number, won) {
   ctx.fillStyle = "#f3f4f8";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   drawCanvasText(ctx, "Transiliendoku", 600, 78, 1050, "700 56px system-ui, sans-serif", 1, 64, "#202838");
-  drawCanvasText(ctx, `Grille n°${number} · ${fmt(date)}`, 600, 142, 1050, "500 28px system-ui, sans-serif", 1, 36, "#737d8e");
+  drawCanvasText(ctx, `Grille n°${number} · ${formatDate(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}`, 600, 142, 1050, "500 28px system-ui, sans-serif", 1, 36, "#737d8e");
 
   const x = 48, y = 210, size = 276;
   for (let r = 0; r < 4; r++) {

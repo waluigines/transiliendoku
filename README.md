@@ -33,7 +33,10 @@ Puis ouvrez `http://localhost:8000`.
 ## Structure
 
 - `js/game.js` : critères, génération déterministe, grille du jour et sauvegarde.
-- `js/app.js` : interface, recherche de gares, archives et états de partie.
+- `js/app.js` : interface de la grille, recherche de gares et états de partie.
+- `js/archives.js` : interface des archives.
+- `js/shared.js` : fonctions partagées de normalisation, dates et formatage.
+- `js/ui.js` : composants HTML partagés (en-tête, pied de page) et helpers DOM.
 - `css/style.css` : mise en page claire et responsive.
 - `data/stations.js` : données locales des gares.
 - `data/frozen.js` : grilles quotidiennes figées pour préserver les archives.

@@ -6,8 +6,7 @@ UI
 
 Technique
 - divers
-    - modifier les streaks pour que ce ne soit pas calculé en fonction du nombre de grilles jouée en mais fonction du nombre de jour consécutifs joués réellement : par exemple une fois une grille complétée on ajoute dans le localstorage une clé streak et la date du dernier streak joué et on compte à partir de cela, mais si jamais la date du dernier streak joué n'est pas la veille on reprend les streaks depuis le début (ou alors on implémente autrement s'il y a une meilleure manière)
-
+    - calculer le score /900 en fonction d'à quel point la réponse est (peu) commmune (peut-etre mettre ça dans une bd ou jsp comment faire et dcp ajouter un player id dans le localstorage)
 
 - documentation
     - commenter le code en bien + compléter/réécrire le readme

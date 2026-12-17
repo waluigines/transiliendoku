@@ -1,12 +1,9 @@
 import RAW from "../data/stations.js";
+import { addDays, isISODate, norm } from "./shared.js";
 
 export const START = "2026-12-01";   // date de la grille n°1
 export const MAX_ERR = 3;
 export const KEEP_DAYS = 31;   // seules les 31 dernières grilles (aujourd'hui inclus) sont conservées
-
-export function norm(s) {
-  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-'’]/g, " ").trim();
-}
 
 // [nom, lignes Transilien, correspondances RER, correspondances métro, département, zone, latitude, longitude]
 export const STATIONS = RAW.map(([name, l, r, m, dept, zone = "", lat = null, lon = null]) => ({
@@ -110,13 +107,13 @@ export const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "E
 export const dayNumber = d => Math.round((Date.parse(d) - Date.parse(START)) / 864e5) + 1;
 // Plus ancienne date conservée : il y a KEEP_DAYS - 1 jours (ou START si le jeu est plus récent)
 export function oldest() {
-  const d = new Date(today() + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (KEEP_DAYS - 1));
-  const s = d.toISOString().slice(0, 10); return s > START ? s : START;
+  const date = addDays(today(), -(KEEP_DAYS - 1));
+  return date > START ? date : START;
 }
 // Dates jouables, de la plus récente à la plus ancienne
 export function allDates() {
   const out = [], lo = oldest();
-  for (let d = new Date(today() + "T12:00:00Z"); d.toISOString().slice(0, 10) >= lo; d.setUTCDate(d.getUTCDate() - 1)) out.push(d.toISOString().slice(0, 10));
+  for (let date = today(); date >= lo; date = addDays(date, -1)) out.push(date);
   return out;
 }
 // Supprime du navigateur les parties plus anciennes que la fenêtre
@@ -132,11 +129,7 @@ export function purgeOld() {
 
 const key = d => "transiliendoku:" + d;
 const streakKey = "transiliendoku:streak";
-const previousDate = d => {
-  const previous = new Date(d + "T12:00:00Z");
-  previous.setUTCDate(previous.getUTCDate() - 1);
-  return previous.toISOString().slice(0, 10);
-};
+const previousDate = date => addDays(date, -1);
 
 export function load(d) {
   try { const s = JSON.parse(localStorage.getItem(key(d))); if (s && s.cells) return s; } catch { }
@@ -144,12 +137,6 @@ export function load(d) {
 }
 export function save(d, s) { try { localStorage.setItem(key(d), JSON.stringify(s)); } catch { } }
 export const status = s => s.gaveUp || s.err >= MAX_ERR ? "lost" : s.cells.every(Boolean) ? "won" : "playing";
-
-function validDate(d) {
-  if (typeof d !== "string" || !/^\d{4}-\d\d-\d\d$/.test(d)) return false;
-  const time = Date.parse(d + "T00:00:00Z");
-  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === d;
-}
 
 function legacyStreak() {
   const limit = oldest();
@@ -173,7 +160,7 @@ function readStreak() {
   if (raw !== null) {
     try {
       const saved = JSON.parse(raw);
-      if (Number.isInteger(saved.count) && saved.count > 0 && validDate(saved.lastDate)) return saved;
+      if (Number.isInteger(saved.count) && saved.count > 0 && isISODate(saved.lastDate)) return saved;
       console.warn("La série enregistrée est invalide, tentative de récupération depuis les grilles.");
     } catch (error) {
       console.warn("La série enregistrée est illisible, tentative de récupération depuis les grilles.", error);
@@ -191,7 +178,7 @@ function readStreak() {
 
 // Record completion against the date of the grid, not the page currently open.
 export function recordStreak(date) {
-  if (!validDate(date)) throw new TypeError("La date de la grille est invalide.");
+  if (!isISODate(date)) throw new TypeError("La date de la grille est invalide.");
   const current = readStreak();
   if (current.lastDate && date <= current.lastDate) return;
 
